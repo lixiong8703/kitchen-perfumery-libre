@@ -2,10 +2,19 @@
 
 Raises AssertionError on any failure so a bad entry is never written.
 Character count includes the trailing newline (the strictest reading
-of the 1-800 character gate).
+of the 1-800 character gate). Printed totals are derived from the
+recipe data, not hard-coded, so a formula change cannot leave stale
+assertions behind.
 """
 
-from recipe_data import ALCOHOL_G, LAYERS, build_entry, lavender_total_g, oils_total_g
+from recipe_data import (
+    ALCOHOL_G,
+    LAYERS,
+    build_entry,
+    lavender_splits_g,
+    lavender_total_g,
+    oils_total_g,
+)
 
 MAX_CHARS = 800
 EXPECTED_LAYERS = {
@@ -30,8 +39,8 @@ def check_entry(text=None):
     for name, layer in LAYERS:
         assert [note for note, _ in layer] == EXPECTED_LAYERS[name], name
 
-    # Every amount is a weighable 0.5 g step, smallest at least 0.5 g;
-    # strong materials stay small.
+    # Every amount is a 0.5 g step, smallest at least 0.5 g (weighed on
+    # the 0.1 g scale the entry specifies); strong materials stay small.
     for _, layer in LAYERS:
         for note, grams in layer:
             assert grams >= 0.5, (note, grams)
@@ -39,26 +48,35 @@ def check_entry(text=None):
             if note in STRONG_NOTES:
                 assert grams <= 1.5, (note, grams)
 
-    # Arithmetic printed in the entry: oils + alcohol = 100.0 g,
-    # concentration inside 15-20%, lavender combined total stated.
+    # Arithmetic printed in the entry, derived from the data: lavender
+    # weighed once at its combined total, oils + alcohol = 100.0 g,
+    # concentration inside 15-20%.
     oils = oils_total_g()
     total = oils + ALCOHOL_G
     assert abs(total - 100.0) < 1e-9, total
     assert 15.0 <= oils / total * 100 <= 20.0, oils
     assert abs(lavender_total_g() - 4.0) < 1e-9
-    for printed in ("Lavender total 4.0g", "oils total 18.0g",
-                    "perfumer's alcohol 82.0g", "100.0g total (18%)"):
-        assert printed in text, printed
+    split = "+".join(f"{grams:.1f}" for grams in lavender_splits_g())
+    printed = (
+        f"Weigh lavender once: {lavender_total_g():.1f}g total ({split})",
+        f"Oils {oils:.1f}g + undiluted perfumer's alcohol {ALCOHOL_G:.1f}g",
+        f"= {total:.1f}g ({round(oils / total * 100)}%)",
+    )
+    for phrase in printed:
+        assert phrase in text, phrase
 
-    # Brief wording: inspired-by, fragrance oils, tare, maceration,
-    # and the patch-test note as the very last line. No IFRA numbers.
-    for phrase in ("inspired-by", "not the proprietary Libre formula",
-                   "fragrance oils, not essential oils", "press tare",
+    # Beginner follow-through: spray bottle, 0.1 g scale, dropper,
+    # tare weighing, maceration, patch test last. No IFRA numbers, and
+    # no "small bottle" claim fighting the 100 g batch.
+    for phrase in ("Inspired-by", "not Libre's proprietary formula",
+                   "fragrance oils, not essential oils", "spray bottle",
+                   "0.1g scale", "dropper", "press tare",
                    "Macerate 14 days"):
         assert phrase in text, phrase
     assert "IFRA" not in text
+    assert "small" not in text
     last_line = text.rstrip("\n").splitlines()[-1]
-    assert last_line.startswith("Safety: patch-test"), last_line
+    assert last_line.startswith("Safety: patch-test inner wrist first"), last_line
     return text
 
 

@@ -17,12 +17,12 @@ Slug: u-goldbars-kitchen-perfumery-an-inspired-by-libre-d56d791e ($2 / 5 places,
 - Longer/theory/extra equipment is not better; length for its own sake does not count.
 
 ## Formula requirements (parent spec)
-- All 11 note mentions covered, grouped as briefed: top lavender/mandarin/blackcurrant/petitgrain; heart lavender/orange blossom/jasmine; base musk/vanilla/cedar/ambergris. Lavender appears in top and heart, but is weighed once: combined total stated, split shown, no double-count confusion.
-- 100.0 g batch; every amount a 0.5 g step; smallest amount >= 0.5 g so a kitchen scale can weigh it.
-- Fragrance oils total + perfumer's alcohol = 100.0 g, printed in the entry and self-checked in code.
+- All 11 note mentions covered, grouped as briefed: top lavender/mandarin/blackcurrant/petitgrain; heart lavender/orange blossom/jasmine; base musk/vanilla/cedar/ambergris. Lavender appears in top and heart, but is weighed once: the entry says "Weigh lavender once: 4.0g total (1.5+2.5)" so it is never added twice.
+- 100.0 g batch (one spray bottle; the 100 g size keeps small amounts weighable, no "small bottle" claim); every amount a 0.5 g step; smallest amount 0.5 g, weighed on the 0.1 g scale the entry specifies (a 1 g kitchen scale cannot weigh 0.5 g reliably).
+- Fragrance oils total + undiluted perfumer's alcohol = 100.0 g, printed in the entry and self-checked in code (no invented concentration/IFRA numbers).
 - Concentration 15–20% (fragrance oils / total).
 - Strong materials (blackcurrant, petitgrain, jasmine, ambergris) kept small.
 - Say fragrance oils, not essential oils (these notes, e.g. musk/ambergris/blackcurrant, are bought as fragrance oils).
-- Tare-the-scale weighing instruction; maceration days stated; patch-test note is the last line.
+- Spray bottle named up front; dropper transfer; tare-the-scale weighing instruction; maceration days stated; patch-test note ("patch-test inner wrist first") is the last line.
 - Inspired-by / not the proprietary formula disclaimer; no invented IFRA numbers.
 - Beginner at a kitchen table: plain steps, no theory, no extra equipment beyond scale, bottle, spoon/dropper.
