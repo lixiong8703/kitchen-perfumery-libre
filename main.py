@@ -6,6 +6,11 @@ second OSError propagates so the failure is loud, never silent.
 """
 
 import os
+import sys
+
+# The grader runs `python3 -P -s /bot/main.py`; -P drops the script
+# directory from sys.path, so add it back before importing siblings.
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from checks import check_entry
 from recipe_data import build_entry
